@@ -1,0 +1,102 @@
+/**
+ * Touch-friendly targets and interactions for EcoTrack Mobile.
+ */
+
+html {
+  touch-action: manipulation;
+}
+
+button,
+a,
+.nav-item,
+.quest-item,
+.mission-item,
+.badge,
+.badge-tile,
+.home-log-fab,
+.dashboard-log-fab,
+.recent-activity-add,
+.missions-cta,
+.hero-pill,
+.analytics-range-btn,
+.log-add-btn,
+.log-save-btn,
+.log-secondary-btn,
+.log-toggle,
+.log-step-btn,
+.log-entry-remove {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Slightly larger tap zones on mission / quest rows */
+#page-home .mission-item,
+#page-overview .quest-item {
+  min-height: 44px;
+}
+
+/* Log FAB tooltip — neobrutalist (desktop home.css) */
+.log-fab-tooltip {
+  position: fixed;
+  z-index: 650;
+  width: min(280px, calc(100vw - 24px));
+  background: #c4d6bd;
+  border: 3px solid #1f2a23;
+  box-shadow: 8px 8px 0 #1f2a23;
+  font-family: "Poppins", sans-serif;
+  color: #1f2a23;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.22s ease;
+  border-radius: 4px;
+}
+
+.log-fab-tooltip.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.log-fab-tooltip-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.85rem;
+  background: #ffffff;
+  border-bottom: 3px solid #1f2a23;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.log-fab-tooltip-body {
+  padding: 0.75rem 0.85rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.log-fab-tooltip-text {
+  margin: 0 0 0.65rem;
+}
+
+.log-fab-tooltip-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 12px;
+  border: 2.5px solid #1f2a23;
+  background: #5fa97e;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 #1f2a23;
+  border-radius: 2px;
+}
+
+.log-fab-tooltip-go:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1f2a23;
+}

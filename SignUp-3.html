@@ -1,0 +1,166 @@
+/* Scoped to feature tabs only — do not override Homepage.css home layout */
+#page-overview .glass-panel,
+#page-analytics .glass-panel,
+#page-log .glass-panel,
+#page-rewards .glass-panel {
+  width: min(100%, 450px);
+  margin: 0 auto;
+}
+
+.glass-panel {
+  width: min(100%, 640px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 22px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  padding: 16px;
+}
+
+.hero-panel { margin-top: 8px; }
+
+.mobile-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.mobile-section-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.mobile-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mobile-metric {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mobile-metric span {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.mobile-metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1rem;
+}
+
+.mobile-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mobile-chart-wrap {
+  min-height: 240px;
+  margin-bottom: 12px;
+}
+
+.mobile-form {
+  display: grid;
+  gap: 10px;
+}
+
+.mobile-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.mobile-form input {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.mobile-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.mobile-log-item {
+  display: grid;
+  gap: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 10px;
+}
+
+.mobile-log-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.mobile-delete {
+  border: none;
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: rgba(255, 99, 99, 0.22);
+  color: #fff;
+}
+
+.mobile-reward-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.reward-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.reward-card button {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+}
+
+/* Overview tab: glass panels only (home tab untouched) */
+#page-overview .db-hero,
+#page-overview .db-stat-tile,
+#page-overview .panel {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  color: #fff;
+}
+
+#page-overview .db-hero-title,
+#page-overview .db-stat-tile-label,
+#page-overview .panel-title,
+#page-overview .db-hero-sub {
+  color: #fff;
+}
+
+#page-overview .db-hero-stat-block {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}

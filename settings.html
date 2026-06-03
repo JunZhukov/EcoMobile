@@ -1,0 +1,298 @@
+/**
+ * EcoTrack Mobile — main UI controller.
+ *
+ * Wires up the swipeable tab pages (Home, Overview, Analytics, Log, Rewards),
+ * reads/writes activity logs and gamification from localStorage, and optionally
+ * syncs with the backend via window.EcoMobileApi when the user is logged in.
+ */
+(function mobileCore() {
+  "use strict";
+
+  // Shared localStorage keys (same as desktop EcoTrack for cross-device sync)
+  const LOGS_KEY = "ecotrack:activityLogs";
+  const GAM_KEY = "ecotrack:gamification";
+  const navItems = Array.from(document.querySelectorAll(".nav-item"));
+  const pagesContainer = document.getElementById("pagesContainer");
+  const indicator = document.getElementById("indicator");
+  const streakEl = document.getElementById("streakCount");
+
+  const TODAY = new Date().toISOString().slice(0, 10);
+  const XP_PER_LEVEL = 500;
+  const BADGE_TOTAL = 50;
+
+  const DAILY_QUESTS = [
+    { id: "log-meal", text: "Log a plant-based meal today", xp: 40 },
+    { id: "walk-bike", text: "Walk or bike instead of driving", xp: 60 },
+    { id: "track-energy", text: "Track today's energy usage", xp: 30 },
+    { id: "save-water", text: "Log public transit today", xp: 25 },
+  ];
+
+  const STREAK_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+  /** Load saved carbon activity entries from localStorage. */
+  function readLogs() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  /** Load XP, streak, and other gamification state. */
+  function readGam() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(GAM_KEY) || "{}");
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveGam(gamification) {
+    localStorage.setItem(GAM_KEY, JSON.stringify(gamification || {}));
+    window.dispatchEvent(new CustomEvent("ecotrack:gamification-changed"));
+  }
+
+  /** Width of one page in the horizontal strip (shell-aware on desktop). */
+  function pageStridePx() {
+    const first = pagesContainer && pagesContainer.children[0];
+    return first && first.offsetWidth > 0 ? first.offsetWidth : window.innerWidth;
+  }
+
+  /** Switch bottom-nav tab by sliding the horizontal page strip. */
+  function setNav(index) {
+    const count = navItems.length || 1;
+    const i = Math.max(0, Math.min(index, count - 1));
+
+    pagesContainer.style.transform = `translateX(-${i * pageStridePx()}px)`;
+
+    // Do NOT set indicator.style.transform here — it fights Navbar.css and drifts off-tab.
+    // The pill position is driven only by --nav-index (see .nav-indicator in Navbar.css).
+    if (indicator) {
+      indicator.style.removeProperty("transform");
+      indicator.style.setProperty("--nav-index", String(i));
+    }
+
+    navItems.forEach((item, n) => item.classList.toggle("active", n === i));
+    const activePage = pagesContainer.children[i];
+    if (activePage) activePage.scrollTop = 0;
+    if (i === 4 && typeof window.ecotrackRefreshRedeem === "function") {
+      window.ecotrackRefreshRedeem();
+    }
+  }
+
+  /** Overview hero/tiles/chart handled by dashboard-overview.js + dashboard.js emissionBreakdown. */
+  function renderOverview() {
+    window.dispatchEvent(new CustomEvent("ecotrack:logs-changed", { detail: { source: "mobile-core" } }));
+    if (typeof window.ecotrackRefreshGamification === "function") {
+      window.ecotrackRefreshGamification();
+    }
+  }
+
+  function streakMultiplier(streak) {
+    if (streak >= 14) return 2.5;
+    if (streak >= 7) return 2;
+    if (streak >= 3) return 1.5;
+    return 1;
+  }
+
+  /** Update Home tab — matches desktop home stats, missions, streak. */
+  function renderHome() {
+    const gam = syncMissionsFromLogs(readGam());
+    const user = window.EcoMobileApi && window.EcoMobileApi.getUser ? window.EcoMobileApi.getUser() : null;
+    const xp = Number(gam.xp || 0);
+    const lvl = Math.floor(xp / XP_PER_LEVEL) + 1;
+    const streak = Number(gam.streak || 0);
+    const earned = gam.earnedBadges || {};
+    const earnedCount = Object.keys(earned).length;
+    const todayQuests = (gam.quests && gam.quests[TODAY]) || {};
+    const doneToday = DAILY_QUESTS.filter((q) => todayQuests[q.id]).length;
+
+    const welcome = document.getElementById("welcomeName");
+    if (welcome) welcome.textContent = (user && (user.displayName || user.username)) || "User";
+
+    const statLevel = document.getElementById("statLevel");
+    if (statLevel) statLevel.textContent = String(lvl);
+    const statXp = document.getElementById("statXp");
+    if (statXp) statXp.textContent = xp.toLocaleString();
+    const statQuests = document.getElementById("statQuests");
+    if (statQuests) statQuests.textContent = `${doneToday}/${DAILY_QUESTS.length}`;
+    const statBadges = document.getElementById("statBadges");
+    if (statBadges) statBadges.textContent = `${earnedCount}/${BADGE_TOTAL}`;
+
+    if (streakEl) streakEl.textContent = String(streak);
+
+    const streakDaysEl = document.getElementById("homeStreakDays");
+    if (streakDaysEl) streakDaysEl.textContent = String(streak);
+
+    const mult = streakMultiplier(streak);
+    const multBadge = document.getElementById("homeStreakMult");
+    if (multBadge) {
+      multBadge.textContent = `x${mult}`;
+      multBadge.hidden = mult === 1;
+    }
+
+    renderStreakWeek(streak);
+    renderMissions(todayQuests, mult);
+  }
+
+  function renderStreakWeek(streak) {
+    const root = document.getElementById("homeStreakWeek");
+    if (!root) return;
+    const todayIdx = (new Date().getDay() + 6) % 7;
+    root.innerHTML = "";
+    STREAK_DAYS.forEach((label, i) => {
+      const span = document.createElement("span");
+      span.className = "streak-day" + (i === todayIdx && streak > 0 ? " is-active" : "");
+      span.innerHTML = `<span class="streak-day-flame">🔥</span><span class="streak-day-label">${label}</span>`;
+      root.appendChild(span);
+    });
+  }
+
+  function syncMissionsFromLogs(gam) {
+    if (window.EcoQuestValidation && typeof window.EcoQuestValidation.syncFromLogs === "function") {
+      window.EcoQuestValidation.syncFromLogs(gam, { notify: false });
+      saveGam(gam);
+      if (window.EcoMobileApi && window.EcoMobileApi.isLoggedIn() && window.EcoMobileApi.updateGamification) {
+        window.EcoMobileApi.updateGamification(gam).catch(() => {});
+      }
+    }
+    return gam;
+  }
+
+  function renderMissions(todayQuests, mult) {
+    const list = document.getElementById("missionsList");
+    if (!list) return;
+    let done = 0;
+    list.innerHTML = "";
+    DAILY_QUESTS.forEach((q) => {
+      const isDone = Boolean(todayQuests[q.id]);
+      if (isDone) done += 1;
+      const li = document.createElement("li");
+      li.className = "mission-item mission-item--auto" + (isDone ? " is-done" : "");
+      li.setAttribute("role", "listitem");
+      const reward = Math.round(q.xp * mult);
+      li.innerHTML = `
+        <span class="mission-check" aria-hidden="true">${isDone ? "✓" : ""}</span>
+        <p class="mission-text">${q.text}</p>
+        <span class="mission-reward">+${reward} XP</span>
+      `;
+      list.appendChild(li);
+    });
+
+    const badge = document.getElementById("missionsBadge");
+    if (badge) badge.textContent = `${done}/${DAILY_QUESTS.length}`;
+
+    const fill = document.getElementById("missionsProgressFill");
+    if (fill) {
+      fill.style.width = `${(done / DAILY_QUESTS.length) * 100}%`;
+    }
+  }
+
+  /** List recent activity logs on the Log tab (newest first, max 20 shown). */
+  function renderLogs() {
+    const list = document.getElementById("logList");
+    if (!list) return;
+    const logs = readLogs();
+    list.innerHTML = "";
+    if (!logs.length) {
+      list.innerHTML = "<li class='log-empty-recent'>No logs yet. Add your first activity above.</li>";
+      return;
+    }
+    logs.slice(0, 20).forEach((log) => {
+      const li = document.createElement("li");
+      li.className = "log-entry log-entry--recent";
+      const note = log.note ? `<p class="log-entry-meta">${log.note}</p>` : "";
+      li.innerHTML = `
+        <span class="log-entry-icon" aria-hidden="true">📋</span>
+        <div class="log-entry-body">
+          <p class="log-entry-title">${new Date(log.createdAt || Date.now()).toLocaleDateString()}</p>
+          <p class="log-entry-meta">Food ${Number(log.foodKg || 0).toFixed(1)} · Transport ${Number(log.transportKg || 0).toFixed(1)} · Energy ${Number(log.electricKg || 0).toFixed(1)} kg</p>
+          ${note}
+        </div>
+        <div class="log-entry-aside">
+          <strong>${Number(log.totalKg || 0).toFixed(1)} kg</strong>
+          <button type="button" class="log-entry-remove log-entry-remove--danger" data-delete-id="${log.id || ""}" aria-label="Delete log">Delete</button>
+        </div>
+      `;
+      list.appendChild(li);
+    });
+  }
+
+  /** Pull latest logs + gamification from API when logged in; falls back to local data on error. */
+  async function syncFromServer() {
+    if (!window.EcoMobileApi || !window.EcoMobileApi.isLoggedIn || !window.EcoMobileApi.isLoggedIn()) return;
+    try {
+      const [logsData, gamData] = await Promise.all([
+        window.EcoMobileApi.fetchActivityLogs(),
+        window.EcoMobileApi.fetchGamification(),
+      ]);
+      if (logsData && Array.isArray(logsData.logs)) {
+        localStorage.setItem(LOGS_KEY, JSON.stringify(logsData.logs));
+      }
+      if (gamData && gamData.gamification) {
+        saveGam(gamData.gamification);
+      }
+    } catch (_) {
+      // Keep offline/local behavior.
+    }
+  }
+
+  /** Remove a log by id from localStorage and DELETE on server when logged in. */
+  async function onDeleteLog(event) {
+    const btn = event.target.closest("[data-delete-id]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-delete-id");
+    const next = readLogs().filter((log) => (log.id || "") !== id);
+    localStorage.setItem(LOGS_KEY, JSON.stringify(next));
+    window.dispatchEvent(new CustomEvent("ecotrack:logs-changed", { detail: { source: "delete" } }));
+    try {
+      if (window.EcoMobileApi && window.EcoMobileApi.isLoggedIn() && id) {
+        await window.EcoMobileApi.deleteActivityLog(id);
+      }
+    } catch (_) {}
+    refreshAll();
+  }
+
+  /** Re-render every tab that depends on logs or gamification data. */
+  function refreshAll() {
+    renderHome();
+    renderOverview();
+    renderLogs();
+    if (typeof window.ecotrackRefreshRedeem === "function") {
+      window.ecotrackRefreshRedeem();
+    }
+  }
+
+  /** Attach listeners, optional server sync, then paint all tabs. */
+  async function init() {
+    navItems.forEach((item) => {
+      item.addEventListener("click", () => setNav(Number(item.dataset.page || 0)));
+    });
+    setNav(0);
+    window.addEventListener("resize", () => {
+      const active = navItems.findIndex((item) => item.classList.contains("active"));
+      if (active >= 0) setNav(active);
+    });
+    const list = document.getElementById("logList");
+    if (list) list.addEventListener("click", onDeleteLog);
+
+    window.addEventListener("ecotrack:logs-changed", () => refreshAll());
+    const openOverview = document.getElementById("openOverview");
+    if (openOverview) {
+      openOverview.addEventListener("click", (e) => {
+        e.preventDefault();
+        setNav(1);
+      });
+    }
+
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+    await syncFromServer();
+    refreshAll();
+  }
+
+  init();
+})();
+

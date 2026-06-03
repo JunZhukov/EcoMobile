@@ -1,0 +1,429 @@
+/**
+ * Mobile home tab — desktop Ecotrack home layout, dark mobile theme.
+ * Keeps existing mobile widths (max 450px column, same page padding).
+ */
+
+#page-home {
+  --m-ink: #f0f5ef;
+  --m-ink-soft: rgba(255, 255, 255, 0.65);
+  --m-accent: #7fb78f;
+  --m-card: rgba(255, 255, 255, 0.07);
+  --m-card-border: rgba(127, 183, 143, 0.2);
+}
+
+.mobile-home-dashboard {
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* —— Hero (desktop-style, compact) —— */
+#page-home .m-home-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 22px;
+  min-height: 0;
+}
+
+#page-home .m-home-hero .home-hero-text {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+#page-home .m-home-hero .home-greeting {
+  font-size: 1.55rem;
+  margin-bottom: 6px;
+}
+
+#page-home .m-home-hero .home-quote {
+  font-size: 0.8rem;
+  margin-bottom: 0;
+  color: var(--m-ink-soft);
+}
+
+#page-home .home-log-fab {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #053e1a;
+  background: linear-gradient(135deg, #bbf7d0, #4ade80);
+  border: 2px solid rgba(5, 62, 26, 0.25);
+  box-shadow: 0 6px 0 #166534, 0 12px 24px rgba(22, 101, 52, 0.35);
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  align-self: center;
+}
+
+#page-home .home-log-fab:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #166534, 0 6px 14px rgba(22, 101, 52, 0.3);
+}
+
+/* —— Stat tiles 2×2 —— */
+#page-home .m-home-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#page-home .stat-tile {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--m-card);
+  border: 1px solid var(--m-card-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+#page-home .stat-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 55%);
+  pointer-events: none;
+}
+
+#page-home .stat-tile-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  position: relative;
+  z-index: 1;
+}
+
+#page-home .stat-tile--level .stat-tile-icon {
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+}
+
+#page-home .stat-tile--xp .stat-tile-icon {
+  background: linear-gradient(135deg, #bbf7d0, #22c55e);
+}
+
+#page-home .stat-tile--quests .stat-tile-icon {
+  background: linear-gradient(135deg, #c7d2fe, #6366f1);
+}
+
+#page-home .stat-tile--badges .stat-tile-icon {
+  background: linear-gradient(135deg, #fbcfe8, #ec4899);
+}
+
+#page-home .stat-tile-body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+#page-home .stat-tile-label {
+  margin: 0 0 2px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--m-ink-soft);
+}
+
+#page-home .stat-tile-value {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--m-ink);
+  letter-spacing: -0.02em;
+}
+
+/* —— Shared home cards —— */
+#page-home .home-card {
+  width: 100%;
+  background: var(--m-card);
+  border: 1px solid var(--m-card-border);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#page-home .home-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#page-home .home-card-label {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m-accent);
+}
+
+#page-home .home-card-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: rgba(127, 183, 143, 0.18);
+  border: 1px solid rgba(127, 183, 143, 0.35);
+  color: #e8f8ec;
+}
+
+#page-home .home-card-badge--mult {
+  background: linear-gradient(120deg, #f59e0b, #ef4444);
+  border: none;
+  color: #fff;
+}
+
+/* —— Streak card —— */
+#page-home .m-streak-card {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(251, 146, 60, 0.22) 0%, transparent 55%),
+    var(--m-card);
+  border-color: rgba(251, 191, 36, 0.25);
+}
+
+#page-home .home-streak-days {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #fde68a;
+  text-shadow: 0 0 24px rgba(251, 191, 36, 0.35);
+}
+
+#page-home .home-streak-unit {
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+#page-home .home-card-meta {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--m-ink-soft);
+}
+
+#page-home .streak-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 4px;
+}
+
+#page-home .streak-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 2px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  opacity: 0.45;
+}
+
+#page-home .streak-day.is-active {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.35), rgba(245, 158, 11, 0.15));
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow: 0 0 16px rgba(251, 146, 60, 0.25);
+}
+
+#page-home .streak-day-flame {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+#page-home .streak-day-label {
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--m-ink-soft);
+}
+
+#page-home .streak-day.is-active .streak-day-label {
+  color: #fde68a;
+}
+
+/* —— Missions list (desktop-style) —— */
+#page-home .m-missions-card {
+  background:
+    linear-gradient(180deg, rgba(99, 102, 241, 0.1) 0%, transparent 35%),
+    var(--m-card);
+}
+
+#page-home .missions-progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#page-home .missions-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4a8b5c, #7fb78f, #f2c14e);
+  border-radius: inherit;
+  transition: width 0.6s ease;
+  box-shadow: 0 0 10px rgba(127, 183, 143, 0.5);
+}
+
+#page-home .missions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#page-home .mission-item {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#page-home .mission-item:active {
+  transform: scale(0.99);
+}
+
+#page-home .mission-item--auto {
+  cursor: default;
+}
+
+#page-home .mission-item--auto:active {
+  transform: none;
+}
+
+#page-home .mission-item.is-done {
+  background: rgba(74, 139, 92, 0.2);
+  border-color: rgba(127, 183, 143, 0.35);
+}
+
+#page-home .mission-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.1);
+  color: transparent;
+}
+
+#page-home .mission-item.is-done .mission-check {
+  background: linear-gradient(135deg, #4a8b5c, #7fb78f);
+  color: #fff;
+}
+
+#page-home .mission-text {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--m-ink);
+  line-height: 1.35;
+}
+
+#page-home .mission-item.is-done .mission-text {
+  text-decoration: line-through;
+  color: var(--m-ink-soft);
+}
+
+#page-home .mission-reward {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #1f2a23;
+  white-space: nowrap;
+}
+
+#page-home .missions-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #1f2a23;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f5ef 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+#page-home .missions-cta svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+#page-home .missions-cta:active {
+  transform: scale(0.98);
+}
+
+/* —— Tip card —— */
+#page-home .m-tip-card {
+  background:
+    linear-gradient(155deg, rgba(250, 204, 21, 0.12) 0%, transparent 50%),
+    var(--m-card);
+  border-color: rgba(250, 204, 21, 0.2);
+}
+
+#page-home .m-tip-card .home-card-sub--strong {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--m-ink);
+  line-height: 1.45;
+}
+
+/* Fix oversized logo in topbar */
+.topbar-brand img {
+  height: 36px !important;
+  width: auto !important;
+  left: 0 !important;
+  position: static !important;
+}
+
+.topbar-streak span:not(.streak-flame) {
+  font-size: 0.75rem;
+}

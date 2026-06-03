@@ -1,0 +1,9 @@
+PORT=4003
+ 
+GEMINI_API_KEY=AIzaSyCdWliC8mviVYJ06zZnOOQw8NasJ0QeeYI
+GEMINI_MODEL=gemini-2.5-flash
+ 
+MONGODB_URI=mongodb+srv://charles:rodas@cluster0.nbfiqjz.mongodb.net/ecotrack?appName=Cluster0
+ 
+JWT_SECRET=ecotrack-dev-jwt-8f3a2c91b7e4d605a1f9c2e8b4d7a0f6
+ S

@@ -1,0 +1,85 @@
+/**
+ * Mobile overview helpers — log shortcuts, badge touch tooltips, gamification sync.
+ */
+(function mobileOverview() {
+  "use strict";
+
+  function goToLog(e) {
+    if (e) e.preventDefault();
+    const logNav = document.querySelector('.nav-item[data-page="3"]');
+    if (logNav) logNav.click();
+  }
+
+  function wireLogShortcuts() {
+    const fab = document.getElementById("overviewLogFab");
+    const add = document.getElementById("overviewAddLog");
+    if (fab) fab.addEventListener("click", goToLog);
+    if (add) add.addEventListener("click", goToLog);
+  }
+
+  function wireBadgeTouch() {
+    const grid = document.getElementById("badgeGrid");
+    if (!grid || !window.__ecoShowBadgePop || !window.__ecoHideBadgePop) return;
+
+    const show = window.__ecoShowBadgePop;
+    const hide = window.__ecoHideBadgePop;
+    const defs = window.__ecoBadgeDefs || [];
+
+    grid.querySelectorAll(".badge").forEach((el) => {
+      const name = el.querySelector(".badge-name");
+      if (!name) return;
+      const def = defs.find((d) => d.name === name.textContent);
+      if (!def) return;
+      const earned = el.classList.contains("is-earned");
+
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        show(el, def, earned);
+      });
+    });
+
+  }
+
+  function refreshGamificationFromStorage() {
+    if (typeof window.__ecoState === "undefined") return;
+    try {
+      const raw = JSON.parse(localStorage.getItem("ecotrack:gamification") || "{}");
+      Object.assign(window.__ecoState, raw);
+      if (raw.quests && !window.__ecoState.quests) window.__ecoState.quests = raw.quests;
+    } catch (_) {}
+    window.dispatchEvent(new CustomEvent("ecotrack:gamification-changed"));
+  }
+
+  function dismissBadgePopOutside(e) {
+    if (!window.__ecoHideBadgePop) return;
+    if (e.target.closest(".badge-pop") || e.target.closest(".badge")) return;
+    window.__ecoHideBadgePop();
+  }
+
+  function init() {
+    wireLogShortcuts();
+
+    document.addEventListener("click", dismissBadgePopOutside);
+
+    window.addEventListener("ecotrack:gamification-changed", () => {
+      setTimeout(wireBadgeTouch, 80);
+    });
+
+    setTimeout(wireBadgeTouch, 400);
+    setTimeout(wireBadgeTouch, 1200);
+
+    window.addEventListener("ecotrack:logs-changed", () => {
+      if (window.__ecoTrendChart && typeof dashboardOverviewRender === "function") {
+        /* dashboard-overview listens */
+      }
+    });
+  }
+
+  window.ecotrackRefreshGamification = refreshGamificationFromStorage;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

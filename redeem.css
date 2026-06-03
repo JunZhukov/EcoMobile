@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f2218" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="EcoTrack" />
+    <link rel="icon" type="image/png" href="./Logo.png" />
+    <link rel="apple-touch-icon" href="./Logo.png" />
+    <title>CarboTech | EcoTrack Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="./theme.js"></script>
+    <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./about.css" />
+    <link rel="stylesheet" href="./mobile-intro.css" />
+  </head>
+  <body class="intro-preload intro-magazine ecotrack-mobile-intro no-floating-pet">
+    <div class="splash-screen" id="splashScreen" aria-hidden="true">
+      <div class="splash-logo" id="splashLogo">
+        <img src="./Logo.png" alt="EcoTrack logo" />
+      </div>
+    </div>
+
+    <header class="intro-header" aria-label="Intro navigation">
+      <a class="intro-brand" href="#top">
+        <img src="./Logo.png" alt="CarboTech logo" />
+        <span>CarboTech</span>
+      </a>
+      <nav class="intro-nav" aria-label="Intro sections">
+        <a href="#mission">Mission</a>
+        <a href="#vision">Vision</a>
+        <a href="#team">Team</a>
+      </nav>
+      <div class="intro-cta-group">
+        <a class="intro-link" href="./login.html">Sign in</a>
+        <a class="intro-btn" id="startNowBtn" href="./login.html">Get Started</a>
+      </div>
+    </header>
+
+    <main class="magazine intro-shell" id="top">
+      <section class="mag-cover">
+        <p class="mag-kicker">CarboTech · Our Story</p>
+        <h1 class="mag-headline">
+          Crafting <em>technology</em> for a <span>greener</span> tomorrow.
+        </h1>
+        <p class="mag-deck">
+          CarboTech is a small team of builders, designers, and researchers
+          turning environmental data into experiences that help everyday
+          people live more sustainably — meet our team and our flagship app,
+          <strong>EcoTrack</strong>.
+        </p>
+        <div class="mag-meta">
+          <span>Issue 01 · 2026</span>
+          <span class="mag-meta-divider" aria-hidden="true"></span>
+          <span>Featuring EcoTrack</span>
+        </div>
+      </section>
+
+      <section class="mag-visual">
+        <div class="mag-visual-art" aria-hidden="true">
+          <span class="orb orb-1"></span>
+          <span class="orb orb-2"></span>
+          <span class="orb orb-3"></span>
+          <span class="leaf leaf-a">🌿</span>
+          <span class="leaf leaf-b">🌱</span>
+          <span class="leaf leaf-c">🍃</span>
+          <img src="./Logo.png" alt="" class="mag-visual-logo" />
+        </div>
+        <div class="mag-visual-pull">
+          <p class="pull-quote">
+            &ldquo;We believe small daily actions, when guided by clear data,
+            can become the biggest force for change.&rdquo;
+          </p>
+          <p class="pull-by">— The CarboTech Team</p>
+        </div>
+      </section>
+
+      <section class="mag-stats">
+        <article>
+          <p class="stat-num">3</p>
+          <p class="stat-label">Categories tracked</p>
+          <p class="stat-sub">Food · Transport · Electricity, all in one place.</p>
+        </article>
+        <article>
+          <p class="stat-num">1<span>%</span></p>
+          <p class="stat-label">Better, every day</p>
+          <p class="stat-sub">Tiny daily wins compound into long-term change.</p>
+        </article>
+        <article>
+          <p class="stat-num">∞</p>
+          <p class="stat-label">Possible futures</p>
+          <p class="stat-sub">We're building for the one where the planet wins.</p>
+        </article>
+      </section>
+
+      <section class="mag-feature" id="mission">
+        <div class="mag-feature-meta">
+          <span class="mag-label">Feature 01</span>
+          <p class="mag-section">The Mission</p>
+        </div>
+        <div class="mag-feature-grid">
+          <div class="mag-feature-art mag-feature-art--mission" aria-hidden="true">
+            <div class="art-card art-card--mission">
+              <p class="art-label">Mission</p>
+              <p class="art-title">Awareness in,<br />action out.</p>
+            </div>
+          </div>
+          <div class="mag-feature-text">
+            <h2>
+              Building tools that turn awareness into <em>everyday action.</em>
+            </h2>
+            <p class="mag-lede">
+              Carbotech is committed to developing accessible, engaging, and
+              impactful digital solutions that help users understand, monitor,
+              and reduce their environmental footprint.
+            </p>
+            <p>
+              The team strives to transform complex environmental data into
+              simple, understandable, and actionable insights that encourage
+              positive behavioral change.
+            </p>
+            <p>
+              Through the development of <strong>EcoTrack</strong> and future
+              sustainability-focused projects, Carbotech aims to bridge the gap
+              between awareness and action.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mag-divider">
+        <span aria-hidden="true">✶</span>
+        <p>
+          We design for the small choices. Because small choices, repeated,
+          are how the world actually changes.
+        </p>
+        <span aria-hidden="true">✶</span>
+      </section>
+
+      <section class="mag-feature mag-feature--reverse" id="vision">
+        <div class="mag-feature-meta">
+          <span class="mag-label">Feature 02</span>
+          <p class="mag-section">The Vision</p>
+        </div>
+        <div class="mag-feature-grid">
+          <div class="mag-feature-text">
+            <h2>
+              A future where <em>technology</em> helps everyone live
+              responsibly.
+            </h2>
+            <p class="mag-lede">
+              Carbotech envisions a future where technology empowers
+              individuals and communities to become more environmentally aware
+              and responsible in their daily lives.
+            </p>
+            <p>
+              Through creativity, collaboration, and continuous improvement,
+              Carbotech aims to contribute to a more sustainable society where
+              people are equipped with the knowledge and tools needed to make
+              informed decisions for a better future.
+            </p>
+          </div>
+          <div class="mag-feature-art mag-feature-art--vision" aria-hidden="true">
+            <div class="art-card art-card--vision">
+              <p class="art-label">Vision</p>
+              <p class="art-title">A greener<br />everyday.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mag-values">
+        <p class="mag-label">What we stand for</p>
+        <h2>Three values, repeated daily.</h2>
+        <div class="mag-values-grid">
+          <article>
+            <p class="val-num">01</p>
+            <h3>Clarity</h3>
+            <p>Turning dense environmental data into something anyone can read at a glance.</p>
+          </article>
+          <article>
+            <p class="val-num">02</p>
+            <h3>Care</h3>
+            <p>Designing with empathy for users, communities, and the planet they share.</p>
+          </article>
+          <article>
+            <p class="val-num">03</p>
+            <h3>Consistency</h3>
+            <p>Helping people show up for the planet a little better, every single day.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mag-team" id="team">
+        <div class="mag-feature-meta">
+          <span class="mag-label">Feature 03</span>
+          <p class="mag-section">The Team</p>
+        </div>
+        <h2>Meet the makers behind <em>CarboTech.</em></h2>
+        <p class="mag-team-deck">
+          A small, multidisciplinary team building EcoTrack and future
+          sustainability tools for web and mobile.
+        </p>
+        <div class="mag-team-grid">
+          <article class="team-feature">
+            <div class="team-photo team-photo--lead team-photo--photo">
+              <img src="./sam.jpg" alt="Sam Godwin Haboc, Project Lead" loading="lazy" />
+            </div>
+            <p class="team-role">Project Lead</p>
+            <h3>Sam Godwin Haboc</h3>
+            <p>
+              Supports the carbon calculator, sustainability research, and the
+              mobile version of EcoTrack — plus the factors that shape its insights.
+            </p>
+          </article>
+          <article class="team-feature">
+            <div class="team-photo team-photo--design team-photo--photo">
+              <img src="./ron.png" alt="Ron Aiden Litrero, UI / UX Designer" loading="lazy" />
+            </div>
+            <p class="team-role">UI / UX Designer</p>
+            <h3>Ron Aiden Litrero</h3>
+            <p>
+              Crafts the look, feel, and flow of EcoTrack so sustainability
+              feels intuitive rather than intimidating.
+            </p>
+          </article>
+          <article class="team-feature">
+            <div class="team-photo team-photo--dev team-photo--photo">
+              <img src="./charles.jpg" alt="Charles Landon Rodas, Full Stack Developer" loading="lazy" />
+            </div>
+            <p class="team-role">Full Stack Developer</p>
+            <h3>Charles Landon Rodas</h3>
+            <p>
+              Builds frontend and backend services, gamification, and responsive
+              flows so EcoTrack stays fast, secure, and accessible everywhere.
+            </p>
+          </article>
+          <article class="team-feature">
+            <div class="team-photo team-photo--research team-photo--photo">
+              <img src="./denise.png" alt="Denise Arteta, Design Planner" loading="lazy" />
+            </div>
+            <p class="team-role">Design Planner</p>
+            <h3>Denise Arteta</h3>
+            <p>
+              Plans design strategy and coordinates research so features stay
+              intuitive, cohesive, and aligned with sustainable experiences.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mag-outro">
+        <p class="mag-label">Ready to begin?</p>
+        <h2>Open EcoTrack and start your sustainability journey.</h2>
+        <div class="mag-outro-actions">
+          <a class="mag-cta mag-cta--primary" href="./login.html">Get Started</a>
+          <a class="mag-cta mag-cta--ghost" href="./login.html">Sign in</a>
+        </div>
+        <p class="mag-colophon">© 2026 CarboTech · Crafted for a greener tomorrow.</p>
+      </section>
+    </main>
+
+    <script src="./mobile-intro.js"></script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+/**
+ * Home screen — log FAB tooltip (touch + click), same style as desktop Ecotrack.
+ */
+(function mobileHomeUi() {
+  "use strict";
+
+  let tipEl = null;
+  let anchor = null;
+
+  function ensureTooltip() {
+    if (tipEl) return tipEl;
+    tipEl = document.createElement("div");
+    tipEl.className = "log-fab-tooltip";
+    tipEl.setAttribute("role", "tooltip");
+    tipEl.innerHTML = `
+      <div class="log-fab-tooltip-head">
+        <span class="log-fab-tooltip-icon" aria-hidden="true">📝</span>
+        <span class="log-fab-tooltip-title">Log Activity</span>
+      </div>
+      <div class="log-fab-tooltip-body">
+        <p class="log-fab-tooltip-text">
+          Record food, transport, or electricity and earn XP for your eco journey.
+        </p>
+        <a href="#" class="log-fab-tooltip-go" id="homeLogTooltipGo">Open Log tab</a>
+      </div>
+    `;
+    document.body.appendChild(tipEl);
+    const go = tipEl.querySelector("#homeLogTooltipGo");
+    if (go) {
+      go.addEventListener("click", (e) => {
+        e.preventDefault();
+        hide();
+        const logNav = document.querySelector('.nav-item[data-page="3"]');
+        if (logNav) logNav.click();
+      });
+    }
+    return tipEl;
+  }
+
+  function positionTooltip() {
+    if (!tipEl || !anchor) return;
+    const r = anchor.getBoundingClientRect();
+    const margin = 12;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    tipEl.style.visibility = "hidden";
+    tipEl.classList.add("is-visible");
+    const pop = tipEl.getBoundingClientRect();
+
+    let top = r.top - pop.height - margin;
+    if (top < margin) top = r.bottom + margin;
+
+    let left = r.left + r.width / 2 - pop.width / 2;
+    if (left < margin) left = margin;
+    if (left + pop.width > vw - margin) left = vw - margin - pop.width;
+    if (top + pop.height > vh - margin) top = vh - margin - pop.height;
+
+    tipEl.style.top = `${Math.max(margin, top)}px`;
+    tipEl.style.left = `${left}px`;
+    tipEl.style.visibility = "";
+  }
+
+  function show(fab) {
+    anchor = fab;
+    ensureTooltip();
+    positionTooltip();
+    requestAnimationFrame(() => tipEl.classList.add("is-visible"));
+  }
+
+  function hide() {
+    if (!tipEl) return;
+    tipEl.classList.remove("is-visible");
+  }
+
+  function toggle(fab) {
+    if (tipEl && tipEl.classList.contains("is-visible")) {
+      hide();
+    } else {
+      show(fab);
+    }
+  }
+
+  function init() {
+    const fab = document.getElementById("jumpToLog");
+    if (!fab) return;
+
+    fab.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault();
+      toggle(fab);
+    });
+
+    document.addEventListener("pointerdown", (e) => {
+      if (!tipEl || !tipEl.classList.contains("is-visible")) return;
+      if (e.target.closest(".log-fab-tooltip") || e.target.closest("#jumpToLog")) return;
+      hide();
+    });
+
+    window.addEventListener("resize", () => {
+      if (tipEl && tipEl.classList.contains("is-visible")) positionTooltip();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

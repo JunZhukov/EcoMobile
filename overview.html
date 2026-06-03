@@ -1,0 +1,167 @@
+/**
+ * Overview dashboard — hero footprint, month comparison chart, improvement stat.
+ * Driven by ecotrack:activityLogs in localStorage.
+ */
+(function overviewDashboard() {
+  "use strict";
+
+  const STORAGE_KEY = "ecotrack:activityLogs";
+
+  const heroStat = document.getElementById("dbHeroStat");
+  const heroVsChip = document.getElementById("dbHeroVsChip");
+  const heroVsArrow = document.getElementById("dbHeroVsArrow");
+  const heroVsText = document.getElementById("dbHeroVsText");
+  const improveLabel = document.getElementById("dbImproveLabel");
+  const improvePct = document.getElementById("dbImprovePct");
+  const improveSub = document.getElementById("dbImproveSub");
+
+  if (!heroStat && !improvePct) return;
+
+  function readLogs() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function sumMonth(logs, year, month) {
+    return logs.reduce((sum, log) => {
+      const d = new Date(log.createdAt);
+      if (Number.isNaN(d.getTime())) return sum;
+      if (d.getFullYear() === year && d.getMonth() === month) {
+        return sum + (Number(log.totalKg) || 0);
+      }
+      return sum;
+    }, 0);
+  }
+
+  function weekBuckets(logs, year, month) {
+    const weeks = [0, 0, 0, 0];
+    logs.forEach((log) => {
+      const d = new Date(log.createdAt);
+      if (Number.isNaN(d.getTime())) return;
+      if (d.getFullYear() !== year || d.getMonth() !== month) return;
+      const weekIdx = Math.min(3, Math.floor((d.getDate() - 1) / 7));
+      weeks[weekIdx] += Number(log.totalKg) || 0;
+    });
+    return weeks;
+  }
+
+  function monthChangePct(thisMonth, lastMonth) {
+    if (lastMonth <= 0) return null;
+    return ((lastMonth - thisMonth) / lastMonth) * 100;
+  }
+
+  function setHeroStat(kg) {
+    if (!heroStat) return;
+    heroStat.innerHTML = `${kg.toFixed(1)}<span class="db-hero-stat-unit">kg CO₂</span>`;
+  }
+
+  function setVsChip(thisMonth, lastMonth) {
+    if (!heroVsChip || !heroVsText) return;
+    const change = monthChangePct(thisMonth, lastMonth);
+    if (change == null || (thisMonth === 0 && lastMonth === 0)) {
+      heroVsChip.hidden = true;
+      return;
+    }
+    heroVsChip.hidden = false;
+    const improved = change >= 0;
+    heroVsChip.classList.toggle("db-chip--good", improved);
+    heroVsChip.classList.toggle("db-chip--warn", !improved);
+    if (heroVsArrow) heroVsArrow.textContent = improved ? "▼" : "▲";
+    const abs = Math.abs(change).toFixed(1);
+    heroVsText.innerHTML = improved
+      ? `<strong>${abs}%</strong> lower vs last month`
+      : `<strong>${abs}%</strong> higher vs last month`;
+  }
+
+  function setImprovement(thisMonth, lastMonth) {
+    if (!improvePct) return;
+    const change = monthChangePct(thisMonth, lastMonth);
+
+    if (thisMonth === 0 && lastMonth === 0) {
+      if (improveLabel) improveLabel.textContent = "Comparison";
+      improvePct.textContent = "—";
+      improvePct.removeAttribute("data-value-suffix");
+      if (improveSub) improveSub.textContent = "Log activities to compare months";
+      return;
+    }
+
+    if (lastMonth === 0 && thisMonth > 0) {
+      if (improveLabel) improveLabel.textContent = "This month";
+      improvePct.textContent = `${thisMonth.toFixed(1)}`;
+      improvePct.setAttribute("data-value-suffix", " kg");
+      if (improveSub) improveSub.textContent = "CO₂ logged — no data for last month yet";
+      return;
+    }
+
+    if (change == null) {
+      if (improveLabel) improveLabel.textContent = "Comparison";
+      improvePct.textContent = "—";
+      improvePct.removeAttribute("data-value-suffix");
+      if (improveSub) improveSub.textContent = "Keep logging to build your trend";
+      return;
+    }
+
+    const improved = change >= 0;
+    const abs = Math.abs(change).toFixed(1);
+
+    if (improveLabel) {
+      improveLabel.textContent = improved ? "You improved by" : "Footprint is up by";
+    }
+    improvePct.textContent = abs;
+    improvePct.setAttribute("data-value-suffix", "%");
+    if (improveSub) {
+      improveSub.textContent = improved
+        ? "vs last month — keep it up!"
+        : "vs last month — small changes add up";
+    }
+  }
+
+  function render() {
+    const logs = readLogs();
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth();
+    const prev = new Date(y, m - 1, 1);
+
+    const thisMonthKg = sumMonth(logs, y, m);
+    const lastMonthKg = sumMonth(logs, prev.getFullYear(), prev.getMonth());
+    const thisWeeks = weekBuckets(logs, y, m);
+    const lastWeeks = weekBuckets(logs, prev.getFullYear(), prev.getMonth());
+
+    setHeroStat(thisMonthKg);
+    setVsChip(thisMonthKg, lastMonthKg);
+    setImprovement(thisMonthKg, lastMonthKg);
+
+    if (window.__ecoTrendChart) {
+      window.__ecoTrendChart.update({
+        lastMonth: lastWeeks,
+        thisMonth: thisWeeks,
+      });
+    }
+
+    window.dispatchEvent(
+      new CustomEvent("ecotrack:overview-ready", {
+        detail: { thisMonthKg, lastMonthKg, thisWeeks, lastWeeks },
+      })
+    );
+  }
+
+  function start() {
+    render();
+    window.addEventListener("ecotrack:api-ready", render);
+    window.addEventListener("ecotrack:logs-changed", render);
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) render();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
